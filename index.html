@@ -2,50 +2,49 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <title>Kado dari bellbell cantikss ✨</title>
+  <title>gratis dari bellbell </title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- font gaul + icon -->
-  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
   <style>
     :root{
-      --ungu:#4a3b8c;
-      --biru:#1c1e3c;
-      --kuning:#878476;
-      --merah:#4c1c28;
+      --biru-malam:#0b0f2a;
+      --hitam:#0a0a0a;
+      --pink:#ff006e;
+      --ungu:#8338ec;
     }
     body{
       margin:0;
       height:100vh;
-      background:linear-gradient(160deg,var(--biru) 0%,var(--ungu) 100%);
+      background:radial-gradient(ellipse at bottom, var(--biru-malam) 0%, var(--hitam) 100%);
       font-family:'Quicksand',sans-serif;
       color:#fff;
-      overflow:hidden;
       display:flex;
       justify-content:center;
       align-items:center;
+      overflow:hidden;
     }
-    /* bintang jatuh */
+    /* bintang berkedip */
     .star{
       position:absolute;
-      width:4px;
-      height:4px;
-      background:var(--kuning);
+      width:2px;
+      height:2px;
+      background:#fff;
       border-radius:50%;
-      box-shadow:0 0 10px var(--kuning);
-      animation:fall 6s linear infinite;
+      box-shadow:0 0 6px var(--pink);
+      animation:twinkle 4s infinite;
     }
-    @keyframes fall{
-      0%{transform:translateY(-10vh) scale(1.5);opacity:1}
-      100%{transform:translateY(110vh) scale(0);opacity:0}
+    @keyframes twinkle{
+      0%,100%{opacity:0;transform:scale(.5)}
+      50%{opacity:1;transform:scale(1.2)}
     }
 
     /* kotak kado */
     .box{
-      width:300px;
-      height:200px;
-      background:linear-gradient(145deg,var(--merah),var(--kuning));
+      width:320px;
+      height:220px;
+      background:linear-gradient(135deg,var(--pink) 0%,var(--ungu) 100%);
       border-radius:25px;
-      box-shadow:0 20px 40px rgba(0,0,0,.4);
+      box-shadow:0 20px 40px rgba(0,0,0,.5);
       display:flex;
       flex-direction:column;
       justify-content:center;
@@ -53,15 +52,15 @@
       cursor:pointer;
       transition:transform .3s;
     }
-    .box:hover{transform:scale(1.08)}
-    .box span{font-size:28px;font-weight:700}
+    .box:hover{transform:scale(1.05);}
+    .box span{font-size:26px;font-weight:600;}
 
     /* hadiah */
     .hadiah{
       display:none;
-      background:rgba(28,30,60,.85);
+      background:rgba(11,15,42,.85);
       backdrop-filter:blur(10px);
-      border:1px solid rgba(255,255,255,.2);
+      border:1px solid rgba(255,255,255,.15);
       border-radius:25px;
       padding:35px 30px;
       max-width:380px;
@@ -70,68 +69,77 @@
     }
     @keyframes fadeIn{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
     #kata{
-      font-size:26px;
-      font-weight:700;
+      font-size:24px;
+      font-weight:600;
       margin-bottom:25px;
       line-height:1.4;
     }
-    .btn-lagi{
-      background:var(--kuning);
-      color:var(--biru);
+    .btn-next{
+      background:var(--pink);
+      color:#fff;
       border:none;
       padding:12px 30px;
       border-radius:30px;
       font-size:18px;
-      font-weight:700;
+      font-weight:600;
       cursor:pointer;
       transition:.3s;
     }
-    .btn-lagi:hover{background:#1a1a18}
+    .btn-next:hover{background:var(--ungu);}
   </style>
 </head>
 <body>
 
-  <!-- bintang jatuh -->
-  <script>
-    for(let i=0;i<60;i++){
-      let s=document.createElement('div');
-      s.className='star';
-      s.style.left=Math.random()*100+'vw';
-      s.style.animationDelay=Math.random()*6+'s';
-      s.style.animationDuration=(4+Math.random()*3)+'s';
-      document.body.appendChild(s);
+<!-- bintang background -->
+<script>
+  for(let i=0;i<80;i++){
+    let s=document.createElement('div');
+    s.className='star';
+    s.style.left=Math.random()*100+'vw';
+    s.style.top=Math.random()*100+'vh';
+    s.style.animationDelay=Math.random()*4+'s';
+    document.body.appendChild(s);
+  }
+</script>
+
+<div id="kotak" class="box" onclick="buka()">
+  <span>💝 Dari bellbell cantikk</span>
+</div>
+
+<div id="hadiah" class="hadiah">
+  <div id="kata"></div>
+  <button id="nextBtn" class="btn-next" onclick="next()">Next ➜</button>
+</div>
+
+<script>
+  const kalimat = [
+    "yeuu jomblo kan makanya begadang😂.",
+    "gpp begitulah hidupp, sayangi diri sendiri😘.",
+    "turu aja kack turuu💤.",
+    "Byee sleep well bububb ✨"
+  ];
+  let index = 0;
+
+  function buka(){
+    document.getElementById('kotak').style.display = 'none';
+    document.getElementById('hadiah').style.display = 'block';
+    tampil();
+  }
+
+  function tampil(){
+    document.getElementById('kata').textContent = kalimat[index];
+    if (index === kalimat.length - 1) {
+      document.getElementById('nextBtn').style.display = 'none';
     }
-  </script>
+  }
 
-  <!-- kotak kado -->
-  <div id="kotak" class="box" onclick="buka()">
-    <span> Buka aja dulu</span>
-  </div>
-
-  <!-- isi kado -->
-  <div id="hadiah" class="hadiah">
-    <div id="kata"></div>
-    <button class="btn-lagi" onclick="lagi()">Gas lagi 🚀</button>
-  </div>
-
-  <script>
-    const quotes = [
-      "sleep well kakaa!",
-      "Jomblo kok begadang.",
-      "Istirahat yang cukup, walaupun gda ayang, masih ada web ini."
-    ];
-
-    function buka(){
-      const pick = quotes[Math.floor(Math.random()*quotes.length)];
-      document.getElementById('kata').textContent = pick;
-      document.getElementById('kotak').style.display = 'none';
-      document.getElementById('hadiah').style.display = 'block';
+  function next(){
+    if (index < kalimat.length - 1) {
+      index++;
+      tampil();
     }
-    function lagi(){
-      document.getElementById('hadiah').style.display = 'none';
-      document.getElementById('kotak').style.display = 'flex';
-    }
-  </script>
+  }
+</script>
 
 </body>
 </html>
